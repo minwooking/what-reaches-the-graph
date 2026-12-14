@@ -202,7 +202,7 @@ Same, 60 units, rerun scoring & 2Wiki, 60 & --- & $-$11.1 [$-$13.3, $-$8.7] \\
 \caption{The original list (relation names taken from the 2WikiMultihopQA training split), the induced list (proposed by an LLM from 300 corpus chunks), and a list induced the same way from 300 chunks outside the evaluation shards.}
 \label{tab:seednames}
 \scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lP{6.6cm}}
+\begin{tabular}{P{1.1cm}P{6.9cm}}
 \toprule
 Original & award received, cause of death, child, composer, country, country of citizenship, country of origin, date of birth, date of death, director, educated at, father, founded by, inception, mother, occupation, performer, place of birth, place of burial, place of death, publication date, spouse \\
 Induced & award, based on, birth date, birth place, cast member, child, country, death date, death place, director, employer, genre, located in, member of, nationality, occupation, parent, position held, release year, sibling, spouse, title \\
@@ -212,7 +212,7 @@ Induced outside shards & based on, birth date, birth place, cast member, child, 
 \end{table}
 
 \paragraph{Synonyms and alignment.}
-In U-ext the synonym list's answer correctness was $-$1.5 points against the original list ([$-$4.2, 1.4]). A re-analysis of stored predictions tests the original list's gain without name matching (Table~\ref{tab:seedalign}). For the three pipelines that use CQs the effect stays above zero on both measures, and class-free recall keeps 65 to 85\% of the class-aligned effect.
+In seeded extraction the synonym list's answer correctness was $-$1.5 points against the original list ([$-$4.2, 1.4]). A re-analysis of stored predictions tests the original list's gain without name matching (Table~\ref{tab:seedalign}). For the three pipelines that use CQs the effect stays above zero on both measures, and class-free recall keeps 65 to 85\% of the class-aligned effect.
 
 \begin{table}[!htb]
 \centering
@@ -223,10 +223,10 @@ In U-ext the synonym list's answer correctness was $-$1.5 points against the ori
 \toprule
  & Recall, class aligned & Class-free recall & Answer correct \\
 \midrule
-L0 & +11.4 [9.3, 14.5] & +9.7 [7.6, 12.9] & +13.8 [10.5, 17.2] \\
-LOOP & +7.7 [5.4, 9.7] & +5.0 [2.9, 6.9] & +7.9 [4.8, 10.7] \\
+Single pass & +11.4 [9.3, 14.5] & +9.7 [7.6, 12.9] & +13.8 [10.5, 17.2] \\
+Repair loop & +7.7 [5.4, 9.7] & +5.0 [2.9, 6.9] & +7.9 [4.8, 10.7] \\
 Combined & +10.3 [8.0, 12.6] & +6.8 [5.1, 8.6] & +7.0 [4.0, 9.7] \\
-U-ext & +2.1 [1.0, 3.5] & +0.6 [$-$0.7, 2.3] & +3.0 [0.0, 6.6] \\
+Plain extraction & +2.1 [1.0, 3.5] & +0.6 [$-$0.7, 2.3] & +3.0 [0.0, 6.6] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -235,7 +235,7 @@ U-ext & +2.1 [1.0, 3.5] & +0.6 [$-$0.7, 2.3] & +3.0 [0.0, 6.6] \\
 A 90\% interval of [$-$3.3, 2.3] around the difference in grounded QA, seeded minus combined (Section~\ref{sec:res-cost}) excludes differences beyond about 3 points. On T-REx the combined pipeline found more gold evidence (class-aligned recall +4.4, 90\% [3.0, 6.0]).
 
 \subsection{Fact-count check and coverage}
-With the list, U-ext raised grounded QA over L0+vocab by 6.3 points ([2.6, 9.4]).
+With the list, seeded extraction raised grounded QA over the CQ-guided single pass by 6.3 points ([2.6, 9.4]).
 
 
 \begin{table}[!htb]
@@ -427,5 +427,5 @@ In Gemma on 2Wiki the list raised grounded QA over no list by 7.4 points in the 
 
 \paragraph{List content.}\label{app:seeddose} Answer correctness of the CQ-guided single pass by list content (2Wiki, 60 units; reruns): no list .417 [.366, .474], original list .568 [.521, .613], induced list .579 [.533, .620].
 
-\paragraph{Synonym-list check.}\label{app:synseed} With 60 units (Qwen, 2Wiki), the synonym list minus no list was +15.4 [11.3, 19.5] in answer correctness and +12.4 [9.2, 16.0] in class-free recall (which ignores relation classes) for L0.
+\paragraph{Synonym-list check.}\label{app:synseed} With 60 units (Qwen, 2Wiki), the synonym list minus no list was +15.4 [11.3, 19.5] in answer correctness and +12.4 [9.2, 16.0] in class-free recall (which ignores relation classes) for the CQ-guided single pass.
 
