@@ -1,7 +1,7 @@
 \section{The List, Not the CQs, Explains the Single Pass's Gain}
 \label{sec:res-schema}
 
-On the 60 main-run 2Wiki units the list-schema pass scores .652 grounded QA with up to 60 facts, 4.6 points above the combined pipeline (.606), at one eighth of its tokens (Section~\ref{sec:res-cost}). This section traces that gain to the list. Without the list, CQ guidance scores below plain extraction (.394 against .558 grounded QA, Table~\ref{tab:exp8}).
+Three builds use the relation list: the list-schema pass, seeded extraction and the CQ-guided single pass given the list; grounded QA is the headline metric. On the 60 main-run 2Wiki units the list-schema pass scores .652 grounded QA with up to 60 facts, 4.6 points above the combined pipeline (.606), at one eighth of its tokens (Section~\ref{sec:res-cost}). This section traces that gain to the list. Without the list, CQ guidance scores below plain extraction (.394 against .558 grounded QA, Table~\ref{tab:exp8}).
 \paragraph{The list-schema pass, with no CQs, scores above the CQ-guided single pass given the same list.}
 The list-schema pass makes one extraction pass whose schema is the 22 list names alone. On the 60 main-run units it scored 11.1 points above the CQ-guided single pass given the same list ([7.5, 14.3]; answer correctness +11.8 [8.9, 14.8]; Table~\ref{tab:exp8}). Schema size does not explain the gap. In a 30-unit factorial run, cutting the CQ-derived schema to 22 properties left grounded QA level, deriving it from the same CQs but restricted to the 22 names raised it, and the 22 names alone, with no CQs, added more (Appendix Table~\ref{tab:listschema}). On T-REx it also gains over the CQ-guided single pass; on HotpotQA it is level with it and 20.4 points below seeded extraction.
 
@@ -9,7 +9,7 @@ The list-schema pass makes one extraction pass whose schema is the 22 list names
 It holds twice the facts (1,472 against 687) and scores .603 against .541; cut at random to the single pass's fact count, it scores below the single pass (Appendix Table~\ref{tab:selection}). The list-schema pass holds half as many facts as seeded extraction (742) and scores higher than both (.652 on the 60 main-run units).
 
 \paragraph{An induced list is enough.}
-A list induced from the corpus with no gold relations raised answer correctness on all three corpora, by 16.3 points on 2Wiki (Table~\ref{tab:listeffect}). The original list is close to 2Wiki's own relation inventory (98.4\% of the gold evidence); induced lists use no gold (Appendix~\ref{app:induction}), and with an induced list the list-schema pass still leads the combined pipeline (Section~\ref{sec:res-cost}). The CQ-guided single pass did as well with it (Appendix~\ref{app:seeddose}). For plain extraction on 30 2Wiki shards, the induced list moved grounded QA by +0.8 [$-$1.9, 3.1], against +4.4 [0.8, 7.9] for the original list on the same shards.
+A list induced from the corpus with no gold relations raised answer correctness on all three corpora, by 16.3 points on 2Wiki (Table~\ref{tab:listeffect}). The original list is close to 2Wiki's own relation inventory (98.4\% of the gold evidence); induced lists use no gold (Appendix~\ref{app:induction}), and with an induced list the list-schema pass still leads the combined pipeline (Section~\ref{sec:res-cost}). The CQ-guided single pass did as well with the induced list (Appendix~\ref{app:seeddose}). For plain extraction on 30 2Wiki shards, the induced list moved grounded QA by +0.8 [$-$1.9, 3.1], against +4.4 [0.8, 7.9] for the original list on the same shards.
 
 \paragraph{The original list raised all four pipelines.}
 On 2Wiki, held-out grounded QA rose in all four Qwen pipelines (Table~\ref{tab:exp8}\figseedref). The CQ-guided single pass gained 14.7 points ([10.9, 18.4]; +6.5 with an embedding retriever), and the loop, the combined pipeline and plain extraction gained 4.5 to 9.4.
@@ -45,14 +45,14 @@ A synonym list sharing no word stem with the original raised the CQ-guided singl
 \section{One List-Guided Pass Against Costlier Pipelines}
 \label{sec:res-cost}
 
+\paragraph{The list-schema pass leads the combined pipeline and the repair loop.}
+Paired on all 60 main-run units, it is 4.6 points above the combined pipeline and 5.3 above the repair loop, at about one eighth of the combined pipeline's tokens (106k against 838k per unit). The combined pipeline's first pass alone already scores .607 at 277k tokens (Table~\ref{tab:exp8}), so the lead does not come from the extra passes. The list-schema pass is also 4.9 points above seeded extraction in grounded QA and level with seeded extraction in answer correctness; Table~\ref{tab:glance} lists these contrasts and the answer-correctness margins. The lead over the combined pipeline holds with an embedding retriever (+4.2 grounded QA) and with BM25 plus dense fusion (+4.5), and over the repair loop as well (Appendix Table~\ref{tab:altret}).
+
 \paragraph{Seeded extraction costs a fraction of the loop's tokens.}
 At one seventh to one seventeenth of the tokens, seeded extraction is above the repair loop on HotpotQA and on T-REx with the 2Wiki list; on the original 2Wiki shards and on T-REx with its own induced list the two are indistinguishable (the loop's 2Wiki gains are in Section~\ref{sec:res-loop}). Table~\ref{tab:glance} gives the contrasts. The loop used 6.7 to 8.3 times the tokens of seeded extraction on 2Wiki, 7.1 on HotpotQA and 16 to 17 on T-REx.
 
-\paragraph{The list-schema pass leads the combined pipeline and the repair loop.}
-Paired on all 60 main-run units, it is 4.6 points above the combined pipeline and 5.3 above the repair loop, at about one eighth of the combined pipeline's tokens (106k against 838k per unit). The combined pipeline's first pass alone already scores .607 at 277k tokens (Table~\ref{tab:exp8}), so the lead does not come from the extra passes. It is also 4.9 points above seeded extraction in grounded QA and level with it in answer correctness; Table~\ref{tab:glance} lists these contrasts and the answer-correctness margins. The lead over the combined pipeline holds with an embedding retriever (+4.2 grounded QA) and with BM25 plus dense fusion (+4.5), and over the repair loop as well (Appendix Table~\ref{tab:altret}).
-
 \paragraph{With an induced list the list-schema pass still scores above the combined pipeline.}
-An induced list comes from the corpus alone, not from gold relations. With the same induced list given to both, on 60 units, the list-schema pass scores .616 grounded QA against .563 for the combined pipeline (+5.3 [2.0, 9.0]; answer correctness +1.5 [$-$1.9, 4.8]) at 104k tokens per unit against 769k. It is 2.5 points above the repair loop ([$-$0.2, 5.2]; 806k tokens) and 3.4 above seeded extraction (Table~\ref{tab:glance}).
+An induced list comes from the corpus alone, not from gold relations. With the same induced list given to both, on 60 units, the list-schema pass scores .616 grounded QA against .563 for the combined pipeline (+5.3 [2.0, 9.0]; answer correctness +1.5 [$-$1.9, 4.8]) at 104k tokens per unit against 769k. The list-schema pass is 2.5 points above the repair loop ([$-$0.2, 5.2]; 806k tokens) and 3.4 above seeded extraction (Table~\ref{tab:glance}).
 
 \paragraph{Reference point: HippoRAG 2.} HippoRAG 2~\cite{gutierrez2025hipporag2} answers from its top-5 passages, while our arms answer from graph facts. On the same 2Wiki chunks, with the same Qwen builder and answerer, seeded extraction scored .678 answer correctness against .671 for HippoRAG 2 (+0.7, interval spanning 0). It used half the tokens: 128k against 268k per unit, counting queries (the 106k figure elsewhere counts construction only; Appendix~\ref{app:external}).
 
@@ -75,25 +75,25 @@ Each public extractor ran with its released settings, and its graph facts were s
 \section{Where the Repair Loop Wins: Bridge-Comparison Questions and Small Fact Caps}
 \label{sec:res-loop}
 
-The repair loop wins on fresh 2Wiki shards, on bridge-comparison questions and at small answer fact caps, and loses on comparison questions, at large caps and on HotpotQA.
+The repair loop wins on fresh 2Wiki shards, on bridge-comparison questions (questions that compare two entities each reached through a bridge entity) and at small answer fact caps, and loses on comparison questions, at large caps and on HotpotQA.
 
 \paragraph{Pooled over 60 2Wiki shards, the loop leads seeded extraction by 3.2 points.}
 Over the 30 original and 30 fresh shards the loop leads by 3.2 points in grounded QA ([0.2, 6.5]), almost all of it on bridge-comparison questions, and the two are level in answer correctness (Table~\ref{tab:glance}). Guided repair did not beat random patches of the same size (+1.9 [$-$1.6, 5.3] over 40 shards; Appendix Table~\ref{tab:glanceall}).
 
 \paragraph{On the original 2Wiki shards the two are level, with opposite signs by question type.}
-A bridge-comparison question compares an attribute of two entities, each reached through a bridge entity (for example, which of two films has the older director). With the list, the repair loop (.599 grounded QA at 878k tokens per unit) and seeded extraction (.603 at 106k) were level (Tables~\ref{tab:glance} and~\ref{tab:exp8}); seeded extraction holds more facts (1,472 against 980 per unit), and the loop trails it by 4.0 points in answer correctness and 4.9 in relation accuracy (Appendix Table~\ref{tab:glanceall}). By question type, on these original shards, the loop led by 22.5 points on bridge-comparison questions and trailed by 14.2 on comparison questions (Appendix Table~\ref{tab:qtype}).
+With the list, the repair loop (.599 grounded QA at 878k tokens per unit) and seeded extraction (.603 at 106k) were level (Tables~\ref{tab:glance} and~\ref{tab:exp8}); seeded extraction holds more facts (1,472 against 980 per unit), and the loop trails it by 4.0 points in answer correctness and 4.9 in relation accuracy (Appendix Table~\ref{tab:glanceall}). By question type, on these original shards, the loop led by 22.5 points on bridge-comparison questions and trailed by 14.2 on comparison questions (Appendix Table~\ref{tab:qtype}).
 
 \paragraph{Fresh shards favor the repair loop on 2Wiki and seeded extraction on HotpotQA.}
 On fresh shards (question shards no earlier run used) the loop was 6.9 points ahead of seeded extraction in grounded QA on 2Wiki and 18.2 behind on HotpotQA.
 
 \paragraph{Under hybrid QA the loop's lead shrinks as the fact cap loosens.}
-Under hybrid QA (graph facts plus passages: the answerer sees 30 graph facts and the top 3 passages), the loop's answer correctness exceeds seeded extraction's by 8.5 points ([5.5, 11.8]; 2Wiki, 60 units = 30 shards $\times$ 2 runs; Appendix Table~\ref{tab:newchecks}). Seeded extraction scores lower here than graph-only at 60 facts (Appendix Table~\ref{tab:itext}): the 30-fact cap binds for 70\% of its questions (see the cap sweep below). With up to 60 graph facts plus the same passages, seeded extraction trails the loop by only 1.6 points ($-$1.6 [$-$4.4, 0.8]; 30 shards; Appendix Table~\ref{tab:newchecks}).
+Under hybrid QA (graph facts plus passages: the answerer sees 30 graph facts and the top 3 passages), the loop's answer correctness exceeds seeded extraction's by 8.5 points ([5.5, 11.8]; 2Wiki, 60 units = 30 shards $\times$ 2 runs; Appendix Table~\ref{tab:newchecks}). Seeded extraction scores lower under hybrid QA with 30 facts than under graph-only QA at 60 facts (Appendix Table~\ref{tab:itext}): the 30-fact cap binds for 70\% of its questions (see the cap sweep below). With up to 60 graph facts plus the same passages, seeded extraction trails the loop by only 1.6 points ($-$1.6 [$-$4.4, 0.8]; 30 shards; Appendix Table~\ref{tab:newchecks}).
 
 \paragraph{With the same induced list, the loop keeps its bridge-comparison lead.}
 With the same induced list in both arms (the outside-shard list, 30 shards), the two were level in grounded QA overall but the bridge-comparison lead remained (18.3 points with the induced list; 120 questions), and on T-REx a T-REx-induced list closed the gap (Appendix Table~\ref{tab:glanceall}).
 
 \paragraph{Small fact caps favor the loop, large ones seeded extraction.}
-The answer fact cap is the number of facts the answerer sees (default 60; Figure~\ref{fig:capsweep}, Appendix~\ref{app:factcap}). On 2Wiki (60 units) the loop leads at caps of 10 to 30 and seeded extraction at 120; on HotpotQA (30 units) seeded extraction leads at every cap. Re-answered the same way on 2Wiki, the list-schema pass is above the repair loop at every cap and above the combined pipeline up to 60 facts; at 120, where no cap binds and its answerer sees 26 facts per question against 44, the two are level (Appendix~\ref{app:factcap}).
+The answer fact cap is the number of facts the answerer sees (default 60; Figure~\ref{fig:capsweep}, Appendix~\ref{app:factcap}). On 2Wiki (60 units) the loop leads at caps of 10 to 30 and seeded extraction at 120; on HotpotQA (30 units) seeded extraction leads at every cap. Re-answered the same way on 2Wiki, the list-schema pass is above the repair loop at every cap and above the combined pipeline up to 60 facts; at 120, where no cap binds and its answerer sees 26 facts per question against 44, the list-schema pass and the combined pipeline are level (Appendix~\ref{app:factcap}).
 
 
 
